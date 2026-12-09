@@ -215,13 +215,12 @@ Les PDF complets, datasets volumineux et poids de modèles ne seront pas systém
 
 ## 6. Installation et exécution
 
-### Prérequis envisagés
+### Prérequis du prototype RAG
 
-- Git
-- Python et environnement virtuel
-- Docker et Docker Compose
-- Accès aux modèles et aux documents autorisés
-- GPU compatible, selon les résultats des benchmarks
+- Python 3.11 ou plus récent
+- Accès Internet au premier lancement pour télécharger les poids OpenCLIP
+- GPU facultatif ; l'exécution CPU est prise en charge, mais peut être lente
+- Manuels PDF dont l'utilisation est autorisée
 
 ### Cloner le dépôt
 
@@ -232,11 +231,46 @@ cd MAINTiDOC-AutoVision
 
 **Remarque :** le dépôt étant privé, le clonage nécessite un accès GitHub autorisé.
 
-### Démarrage de l'application
+### Installer les dépendances (Windows PowerShell)
 
-Les commandes d'installation des dépendances, de configuration de l'environnement et de démarrage des services seront ajoutées après validation des fichiers de configuration et de l'implémentation Docker.
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install pymupdf pillow torch open-clip-torch qdrant-client openai langchain-text-splitters
+```
 
-Aucune commande de lancement de l'application n'est annoncée comme opérationnelle à ce stade.
+Pour l’OCR, installe aussi **Tesseract OCR** sur Windows et les données de langue `fra` et `eng`, puis vérifie que `tesseract.exe` est accessible dans `PATH`. PyMuPDF l’utilise pour reconnaître les pages scannées.
+
+### Tests automatiques du contrôle d’accès
+
+Après l’installation des dépendances, lance les tests avec :
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+Les tests vérifient l’accès autorisé, le refus d’un utilisateur non autorisé, le refus par défaut sans ACL, la normalisation des identifiants et le rejet d’une identité vide.
+
+### Rechercher dans un ou plusieurs manuels
+
+Place les PDF localement dans `data/samples/`, puis fournis tous les chemins avant les options :
+
+```powershell
+python rag/rag.py "data/samples/manuel1.pdf" "data/samples/manuel2.pdf" --inventaire data/inventaire.csv --utilisateur utilisateur1 --question "Que signifie ce voyant ?" --sources-seules --k 5
+```
+
+L’inventaire CSV (`data/inventaire.csv`) associe chaque PDF à ses métadonnées : la colonne `fichier` doit contenir son nom exact, les autres colonnes (par exemple `constructeur`, `modele`, `annee`, `langue`, `version`) sont recopiées dans les métadonnées de chaque passage et image. La colonne `utilisateurs_autorises` définit l’ACL par document; liste les identifiants séparés par `;` ou `,` (ex. `utilisateur1;utilisateur2`). Une ACL absente ou vide refuse l’accès à tous. Les fichiers JSON sont aussi acceptés (`--inventaire chemin/inventaire.json`), avec `utilisateurs_autorises` sous forme de liste. L’option `--utilisateur` est obligatoire; seuls les documents autorisant cet identifiant sont recherchés et renvoyés.
+
+**Limite de sécurité :** dans le prototype CLI, `--utilisateur` est une identité déclarée par l’appelant, pas une authentification. Ne l’expose pas directement à des utilisateurs non fiables; dans l’API future, l’identifiant devra provenir de la session authentifiée côté serveur.
+
+L’OCR est activé en mode `auto` : les pages qui contiennent moins de 40 caractères de texte extrait sont reconnues avec Tesseract. Utilise `--ocr always` pour OCRiser toutes les pages, ou `--ocr off` pour le désactiver. La langue par défaut est `fra+eng` (`--langue-ocr` pour la modifier). Le mode `auto` nécessite Tesseract et ses données de langue installés ; une configuration manquante produit un message d’erreur explicite.
+
+Le mode `--sources-seules` effectue la recherche sans génération et affiche les passages avec leur PDF et leur page. Les vecteurs CLIP des passages texte et des images extraites sont stockés dans une collection Qdrant; BM25 parcourt aussi les pages textuelles et Reciprocal Rank Fusion (RRF) fusionne les rangs. La sortie expose `rang_clip`, `rang_bm25` et le score de fusion pour faciliter le diagnostic. Par défaut, le client Qdrant utilise son stockage local embarqué dans `.maintidoc_rag/`; réutilise les mêmes chemins pour réutiliser cet index. Pour utiliser un serveur Qdrant, passe `--qdrant-url http://localhost:6333` ou définis `QDRANT_URL`; si nécessaire, définis également `QDRANT_API_KEY` dans l’environnement. Une collection distincte est créée par corpus. Les changements de PDF ou d’inventaire créent un nouvel index afin d’éviter de réutiliser des métadonnées périmées. La première exécution après cette mise à jour réindexe les PDF dans Qdrant (les anciens index Chroma ne sont pas migrés automatiquement). Les fichiers PDF et index locaux sont exclus de Git.
+
+Pour demander une réponse rédigée par l'API OpenAI, retire `--sources-seules` et définis `OPENAI_API_KEY` dans l'environnement. Cette option transmet les extraits et images sélectionnés à l'API et peut entraîner des frais.
+
+**Limite actuelle :** ce prototype en ligne de commande n'est pas encore l'application complète prévue (API FastAPI, interface Streamlit, workflows agentiques et déploiement Docker restent à développer).
 
 ---
 

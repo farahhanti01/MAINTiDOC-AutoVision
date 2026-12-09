@@ -1,0 +1,31 @@
+question_id,question,photo,utilisateur,elements_attendus,type_question
+Q01,"Que signifie le voyant jaune de réserve de carburant et que faut-il faire ?","",ahmed,"TROC.pdf:23",texte
+Q02,"Que signale le témoin jaune d'eau dans le gazole ?","",ahmed,"TROC.pdf:23",texte
+Q03,"Que faire si le bouchon du réservoir est ouvert ?","",ahmed,"TROC.pdf:23",texte
+Q04,"Comment reconnaître la zone froide sur l'indicateur de température du liquide de refroidissement ?","",ahmed,"TROC.pdf:24",texte
+Q05,"Que signifie la zone normale sur la jauge de température du moteur ?","",ahmed,"TROC.pdf:24",texte
+Q06,"Que faire si l'indicateur de température du liquide de refroidissement atteint la zone d'alerte ?","",ahmed,"TROC.pdf:24;TROC.pdf:25",texte
+Q07,"Que signifie le témoin rouge du liquide de refroidissement ?","",ahmed,"TROC.pdf:25",texte
+Q08,"Quelles consignes suivre si le niveau de liquide de refroidissement est incorrect ?","",ahmed,"TROC.pdf:25",texte
+Q09,"Que signifie un freinage inhabituel et quelle action recommande le manuel ?","",ahmed,"TROC.pdf:132",texte
+Q10,"Que signifie le témoin jaune d'usure des plaquettes de frein ?","",ahmed,"TROC.pdf:132",texte
+Q11,"Que signifie le voyant EPC jaune sur le T-Roc ?","",ahmed,"TROC.pdf:137",texte
+Q12,"Pourquoi le régime moteur peut-il être limité ?","",ahmed,"TROC.pdf:137",texte
+Q13,"Que signifie le témoin de préchauffage diesel lorsqu'il clignote en jaune ?","",ahmed,"TROC.pdf:138",texte
+Q14,"Combien de temps le témoin de préchauffage diesel s'allume-t-il normalement ?","",ahmed,"TROC.pdf:138",texte
+Q15,"Que recommande le manuel en cas de dysfonctionnement de la gestion moteur ?","",ahmed,"TROC.pdf:137;TROC.pdf:138",texte
+Q16,"Que signifie le symbole jaune du filtre à particules ?","",ahmed,"TROC.pdf:245",texte
+Q17,"Comment favoriser la régénération du filtre à particules ?","",ahmed,"TROC.pdf:244;TROC.pdf:245",texte
+Q18,"Que signifie le symbole jaune de dysfonctionnement du système d'échappement ?","",ahmed,"TROC.pdf:245",texte
+Q19,"Que faire si le témoin du filtre à particules reste allumé après environ 30 minutes ?","",ahmed,"TROC.pdf:245",texte
+Q20,"Quel problème le système d'échappement peut-il présenter en cas de ratés de combustion ?","",ahmed,"TROC.pdf:245",texte
+Q21,"Analyser ce voyant orange sur le tableau de bord","data/samples/voyant_moteur.jpg",ahmed,"TROC.pdf:137",image
+Q22,"Identifier ce symbole jaune affiché","data/samples/voyant_fap.jpg",farah,"TROC.pdf:245",image
+Q23,"Que signifie ce témoin rouge ?","data/samples/voyant_liquide_refroidissement.jpg",technicien1,"TROC.pdf:25",image
+Q24,"Diagnostiquer ce voyant de préchauffage","data/samples/voyant_prechauffage.jpg",ingenieur1,"TROC.pdf:138",image
+Q25,"Interpréter ce symbole d'usure de frein","data/samples/voyant_usure_frein.jpg",ahmed,"TROC.pdf:132",image
+Q26,"Ce voyant peut-il correspondre à plusieurs pannes ?","",ahmed,"TROC.pdf:137;TROC.pdf:245",ambigue
+Q27,"Le manuel donne-t-il une procédure unique pour ce symptôme ?","",farah,"TROC.pdf:132;TROC.pdf:137",ambigue
+Q28,"Y a-t-il une contradiction entre les pages 137 et 245 ?","",technicien1,"TROC.pdf:137;TROC.pdf:245",ambigue
+Q29,"Accès au manuel technique interne DS7","",client1,"ACCES_REFUSE",acces_refuse
+Q30,"Voir le schéma moteur du CUPRA León","",client1,"ACCES_REFUSE",acces_refuse

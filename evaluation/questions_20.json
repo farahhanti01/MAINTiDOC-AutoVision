@@ -1,0 +1,27 @@
+{
+  "corpus": "data/samples/TROC.pdf",
+  "langue": "fr",
+  "annotation": "Pages de pertinence relevées manuellement dans le manuel T-Roc fourni. Les pages sont les numéros imprimés du PDF.",
+  "questions": [
+    {"id": "Q01", "question": "Que signifie le voyant jaune de réserve de carburant et que faut-il faire ?", "relevant_pages": [23]},
+    {"id": "Q02", "question": "Que signale le témoin jaune d'eau dans le gazole ?", "relevant_pages": [23]},
+    {"id": "Q03", "question": "Que faire si le bouchon du réservoir est ouvert ?", "relevant_pages": [23]},
+    {"id": "Q04", "question": "Comment reconnaître la zone froide sur l'indicateur de température du liquide de refroidissement ?", "relevant_pages": [24]},
+    {"id": "Q05", "question": "Que signifie la zone normale sur la jauge de température du moteur ?", "relevant_pages": [24]},
+    {"id": "Q06", "question": "Que faire si l'indicateur de température du liquide de refroidissement atteint la zone d'alerte ?", "relevant_pages": [24, 25]},
+    {"id": "Q07", "question": "Que signifie le témoin rouge du liquide de refroidissement ?", "relevant_pages": [25]},
+    {"id": "Q08", "question": "Quelles consignes suivre si le niveau de liquide de refroidissement est incorrect ?", "relevant_pages": [25]},
+    {"id": "Q09", "question": "Que signifie un freinage inhabituel et quelle action recommande le manuel ?", "relevant_pages": [132]},
+    {"id": "Q10", "question": "Que signifie le témoin jaune d'usure des plaquettes de frein ?", "relevant_pages": [132]},
+    {"id": "Q11", "question": "Que signifie le voyant EPC jaune sur le T-Roc ?", "relevant_pages": [137]},
+    {"id": "Q12", "question": "Pourquoi le régime moteur peut-il être limité ?", "relevant_pages": [137]},
+    {"id": "Q13", "question": "Que signifie le témoin de préchauffage diesel lorsqu'il clignote en jaune ?", "relevant_pages": [138]},
+    {"id": "Q14", "question": "Combien de temps le témoin de préchauffage diesel s'allume-t-il normalement ?", "relevant_pages": [138]},
+    {"id": "Q15", "question": "Que recommande le manuel en cas de dysfonctionnement de la gestion moteur ?", "relevant_pages": [137, 138]},
+    {"id": "Q16", "question": "Que signifie le symbole jaune du filtre à particules ?", "relevant_pages": [245]},
+    {"id": "Q17", "question": "Comment favoriser la régénération du filtre à particules ?", "relevant_pages": [244, 245]},
+    {"id": "Q18", "question": "Que signifie le symbole jaune de dysfonctionnement du système d'échappement ?", "relevant_pages": [245]},
+    {"id": "Q19", "question": "Que faire si le témoin du filtre à particules reste allumé après environ 30 minutes ?", "relevant_pages": [245]},
+    {"id": "Q20", "question": "Quel problème le système d'échappement peut-il présenter en cas de ratés de combustion ?", "relevant_pages": [245]}
+  ]
+}

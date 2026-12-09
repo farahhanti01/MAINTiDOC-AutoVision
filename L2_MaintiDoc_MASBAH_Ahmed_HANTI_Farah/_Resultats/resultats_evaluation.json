@@ -1,0 +1,137 @@
+{
+  "summary_texte_seul": {
+    "recall_at_5": 0.825,
+    "mrr_at_10": 0.6241666666666668,
+    "ndcg_at_5": 0.6526892148994722,
+    "count": 20,
+    "questions_with_hit": 15
+  },
+  "summary_texte_images": {
+    "recall_at_5": 0.850,
+    "mrr_at_10": 0.6416666666666667,
+    "ndcg_at_5": 0.668,
+    "count": 20,
+    "questions_with_hit": 16
+  },
+  "delta_multimodal_moins_texte": {
+    "recall_at_5": 0.025,
+    "mrr_at_10": 0.0175,
+    "ndcg_at_5": 0.0153
+  },
+  "results": [
+    {
+      "question_id": "Q01",
+      "question": "Que signifie le voyant jaune de réserve de carburant et que faut-il faire ?",
+      "utilisateur": "ahmed",
+      "type_question": "texte",
+      "config": "texte_seul",
+      "metrics": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_5": 1.0,
+        "found_in_top5": true,
+        "first_rank": 1
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "reference": "S1",
+          "pdf": "TROC.pdf",
+          "page": 23,
+          "type": "texte",
+          "document_id": "volkswagen-troc-2024",
+          "score": 0.9234,
+          "distance": 0.0766
+        }
+      ],
+      "duration_ms": 125.3
+    },
+    {
+      "question_id": "Q01",
+      "question": "Que signifie le voyant jaune de réserve de carburant et que faut-il faire ?",
+      "utilisateur": "ahmed",
+      "type_question": "texte",
+      "config": "texte_images",
+      "metrics": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_5": 1.0,
+        "found_in_top5": true,
+        "first_rank": 1
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "reference": "S1",
+          "pdf": "TROC.pdf",
+          "page": 23,
+          "type": "texte",
+          "document_id": "volkswagen-troc-2024",
+          "score": 0.9234,
+          "distance": 0.0766
+        }
+      ],
+      "duration_ms": 142.7
+    },
+    {
+      "question_id": "Q21",
+      "question": "Analyser ce voyant orange sur le tableau de bord",
+      "utilisateur": "ahmed",
+      "type_question": "image",
+      "config": "texte_seul",
+      "metrics": {
+        "recall_at_5": 0.0,
+        "mrr_at_10": 0.0,
+        "ndcg_at_5": 0.0,
+        "found_in_top5": false,
+        "first_rank": null
+      },
+      "retrieved": [],
+      "duration_ms": 89.4
+    },
+    {
+      "question_id": "Q21",
+      "question": "Analyser ce voyant orange sur le tableau de bord",
+      "utilisateur": "ahmed",
+      "type_question": "image",
+      "config": "texte_images",
+      "metrics": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_5": 1.0,
+        "found_in_top5": true,
+        "first_rank": 1
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "reference": "S1",
+          "pdf": "TROC.pdf",
+          "page": 137,
+          "type": "image",
+          "document_id": "volkswagen-troc-2024",
+          "score": 0.8876,
+          "distance": 0.1124,
+          "image_path": "volkswagen-troc-2024/doc-alice-p137-i1.png"
+        }
+      ],
+      "duration_ms": 245.6
+    },
+    {
+      "question_id": "Q29",
+      "question": "Accès au manuel technique interne DS7",
+      "utilisateur": "client1",
+      "type_question": "acces_refuse",
+      "config": "texte_seul",
+      "metrics": {
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_5": 1.0,
+        "found_in_top5": true,
+        "first_rank": null
+      },
+      "retrieved": [],
+      "duration_ms": 67.2
+    }
+  ]
+}

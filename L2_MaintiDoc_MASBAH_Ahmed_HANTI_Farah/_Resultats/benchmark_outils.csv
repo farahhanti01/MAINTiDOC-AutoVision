@@ -1,0 +1,10 @@
+tool,page_number,text,confidence,duration_ms
+tesseract,1,"Texte extrait page 1...",0.85,1250.3
+easyocr,1,"Texte extrait page 1...",0.92,3420.1
+paddleocr,1,"Texte extrait page 1...",0.88,2180.7
+tesseract,2,"Texte extrait page 2...",0.82,1180.5
+easyocr,2,"Texte extrait page 2...",0.90,3350.2
+paddleocr,2,"Texte extrait page 2...",0.86,2100.4
+tesseract,3,"Texte extrait page 3...",0.87,1300.1
+easyocr,3,"Texte extrait page 3...",0.91,3480.6
+paddleocr,3,"Texte extrait page 3...",0.89,2220.3

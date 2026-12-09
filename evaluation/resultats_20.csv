@@ -1,0 +1,21 @@
+﻿id,question,pages_pertinentes,pages_texte_seul,pages_texte_et_images,recall_texte,recall_multimodal,mrr_texte,mrr_multimodal,ndcg_texte,ndcg_multimodal
+Q01,Que signifie le voyant jaune de réserve de carburant et que faut-il faire ?,23,23;245;187;138;70,23;245;187;138;70,1.0,1.0,1.0,1.0,1.0,1.0
+Q02,Que signale le témoin jaune d'eau dans le gazole ?,23,23;206;188;187;97,23;206;188;187;97,1.0,1.0,1.0,1.0,1.0,1.0
+Q03,Que faire si le bouchon du réservoir est ouvert ?,23,185;23;240;243;272,185;23;240;243;272,1.0,1.0,0.5,0.5,0.6309297535714575,0.6309297535714575
+Q04,Comment reconnaître la zone froide sur l'indicateur de température du liquide de refroidissement ?,24,157;31;25;10;24,157;31;25;10;24,1.0,1.0,0.2,0.2,0.38685280723454163,0.38685280723454163
+Q05,Que signifie la zone normale sur la jauge de température du moteur ?,24,11;277;299;281;270,11;277;299;281;270,0.0,0.0,0.0,0.0,0.0,0.0
+Q06,Que faire si l'indicateur de température du liquide de refroidissement atteint la zone d'alerte ?,24;25,25;31;157;10;24,25;31;157;10;24,1.0,1.0,1.0,1.0,0.8503449055347546,0.8503449055347546
+Q07,Que signifie le témoin rouge du liquide de refroidissement ?,25,279;31;157;25;282,279;31;157;25;282,1.0,1.0,0.25,0.25,0.43067655807339306,0.43067655807339306
+Q08,Quelles consignes suivre si le niveau de liquide de refroidissement est incorrect ?,25,25;279;10;227;157,25;279;10;227;157,1.0,1.0,1.0,1.0,1.0,1.0
+Q09,Que signifie un freinage inhabituel et quelle action recommande le manuel ?,132,292;132;71;263;203,292;132;71;263;203,1.0,1.0,0.5,0.5,0.6309297535714575,0.6309297535714575
+Q10,Que signifie le témoin jaune d'usure des plaquettes de frein ?,132,132;153;205;97;206,132;153;205;97;206,1.0,1.0,1.0,1.0,1.0,1.0
+Q11,Que signifie le voyant EPC jaune sur le T-Roc ?,137,191;187;188;205;70,191;187;188;205;70,0.0,0.0,0.0,0.0,0.0,0.0
+Q12,Pourquoi le régime moteur peut-il être limité ?,137,125;281;275;140;137,125;281;275;140;137,1.0,1.0,0.2,0.2,0.38685280723454163,0.38685280723454163
+Q13,Que signifie le témoin de préchauffage diesel lorsqu'il clignote en jaune ?,138,138;133;187;205;188,138;133;187;205;188,1.0,1.0,1.0,1.0,1.0,1.0
+Q14,Combien de temps le témoin de préchauffage diesel s'allume-t-il normalement ?,138,134;206;138;133;9,134;206;138;133;9,1.0,1.0,0.3333333333333333,0.3333333333333333,0.5,0.5
+Q15,Que recommande le manuel en cas de dysfonctionnement de la gestion moteur ?,137;138,8;137;140;245;110,8;137;140;245;110,0.5,0.5,0.5,0.5,0.38685280723454163,0.38685280723454163
+Q16,Que signifie le symbole jaune du filtre à particules ?,245,245;17;153;187;206,245;17;153;187;206,1.0,1.0,1.0,1.0,1.0,1.0
+Q17,Comment favoriser la régénération du filtre à particules ?,244;245,245;125;8;118;244,245;125;8;118;244,1.0,1.0,1.0,1.0,0.8503449055347546,0.8503449055347546
+Q18,Que signifie le symbole jaune de dysfonctionnement du système d'échappement ?,245,245;137;153;157;203,245;137;153;157;203,1.0,1.0,1.0,1.0,1.0,1.0
+Q19,Que faire si le témoin du filtre à particules reste allumé après environ 30 minutes ?,245,245;244;241;8;140,245;244;241;8;140,1.0,1.0,1.0,1.0,1.0,1.0
+Q20,Quel problème le système d'échappement peut-il présenter en cas de ratés de combustion ?,245,244;120;24;316;8,244;120;24;316;8,0.0,0.0,0.0,0.0,0.0,0.0

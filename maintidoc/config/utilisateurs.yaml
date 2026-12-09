@@ -1,0 +1,53 @@
+# MAINTiDOC L2 - Configuration des utilisateurs et groupes d'accès
+# Utilisé par le contrôle d'accès (ACL) pour filtrer les documents
+
+utilisateurs:
+  - id: "ahmed"
+    nom: "MASBAH Ahmed"
+    email: "ahmed.masbah@emsi.ma"
+    groupes: ["techniciens", "admin"]
+    actif: true
+
+  - id: "farah"
+    nom: "HANTI Farah"
+    email: "farah.hanti@emsi.ma"
+    groupes: ["ingenieurs", "admin"]
+    actif: true
+
+  - id: "technicien1"
+    nom: "Technicien Maintenance"
+    email: "tech1@garage.fr"
+    groupes: ["techniciens"]
+    actif: true
+
+  - id: "ingenieur1"
+    nom: "Ingénieur Études"
+    email: "ing1@bureau-etudes.fr"
+    groupes: ["ingenieurs"]
+    actif: true
+
+  - id: "client1"
+    nom: "Client Particulier"
+    email: "client@exemple.fr"
+    groupes: ["clients"]
+    actif: true
+
+groupes:
+  - id: "admin"
+    description: "Accès complet à tous les documents"
+    documents_autorises: ["*"]  # Wildcard = tous
+
+  - id: "techniciens"
+    description: "Accès aux manuels d'entretien et notices techniques"
+    documents_autorises: ["volkswagen-*", "toyota-*", "daikin-*"]
+
+  - id: "ingenieurs"
+    description: "Accès aux manuels complets + documents techniques avancés"
+    documents_autorises: ["*"]
+
+  - id: "clients"
+    description: "Accès limité aux manuels utilisateur (pas docs techniques internes)"
+    documents_autorises: ["*-manuel-utilisateur", "*-guide-rapide"]
+
+# Mapping document_id -> groupes autorisés (utilisé dans inventaire.csv)
+# Si un document n'a pas de groupes_acces défini, aucun utilisateur n'y accède (fail-closed)

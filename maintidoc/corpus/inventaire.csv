@@ -1,0 +1,9 @@
+document_id,version,format,equipement_id,famille,groupes_acces,fichier,constructeur,modele,annee,langue,pages_estimees,notes
+volkswagen-troc-2024,1.0,pdf_numerique,VW-TROC-2024,automobile,"techniciens;ingenieurs;admin",TROC.pdf,Volkswagen,T-Roc,2024,fr,320,"Manuel complet T-Roc 2024 - Voyants, entretien, dépannage"
+renault-clio5-2024,1.0,pdf_numerique,REN-CLIO5-2024,automobile,"techniciens;ingenieurs;admin",Clio_5_ph2_-_1457-3_FRA.pdf,Renault,Clio 5 Phase 2,2024,fr,280,"Manuel Clio 5 - Système multimédia, aide à la conduite"
+ds-ds7-2023,1.0,pdf_numerique,DS-DS7-2023,automobile,"techniciens;ingenieurs;admin",DS7.pdf,DS Automobiles,DS 7,2023,fr,310,"Manuel DS 7 - Hybride rechargeable, technologies avancées"
+generic-manuel-utilisateur,1.0,pdf_numerique,GEN-MANUEL-UTIL,automobile,"clients;techniciens;ingenieurs;admin",Owners_Manual_fr.pdf,Générique,Manuel Utilisateur,2023,fr,150,"Manuel utilisateur générique multi-marques"
+citroen-c4aircross-2022,1.0,pdf_scanne,CIT-C4AIR-2022,automobile,"techniciens;ingenieurs;admin",C4-Aircross.pdf,Citroën,C4 Aircross,2022,fr,250,"Manuel scanné C4 Aircross - Qualité OCR variable"
+cupra-leon-2023,1.0,pdf_numerique,CUP-LEON-2023,automobile,"techniciens;ingenieurs;admin",CUPRA_LEON.pdf,CUPRA,León,2023,fr,290,"Manuel CUPRA León - Sportive, systèmes performance"
+volkswagen-golf8-2023,1.0,pdf_numerique,VW-GOLF8-2023,automobile,"techniciens;ingenieurs;admin",golf-8.pdf,Volkswagen,Golf 8,2023,fr,300,"Manuel Golf 8 - Dernière génération, MIB3"
+toyota-corolla-2023,1.0,pdf_numerique,TOY-COROLLA-2023,automobile,"techniciens;ingenieurs;admin",toyota_corolla.pdf,Toyota,Corolla,2023,fr,270,"Manuel Corolla - Hybride, Toyota Safety Sense"

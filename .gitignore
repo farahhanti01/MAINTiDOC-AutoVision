@@ -218,3 +218,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Données documentaires et index RAG locaux (peuvent être soumis à licence)
+data/samples/*.pdf
+.maintidoc_rag/

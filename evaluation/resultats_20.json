@@ -1,0 +1,1248 @@
+{
+  "corpus": "data\\samples\\TROC.pdf",
+  "nombre_questions": 20,
+  "k": 5,
+  "mode_texte_seul": "Qdrant type=texte + BM25 + RRF",
+  "mode_texte_et_images": "Qdrant type=tous (texte et images) + BM25 + RRF",
+  "annotation": "Pages de pertinence relevées manuellement dans le manuel T-Roc fourni. Les pages sont les numéros imprimés du PDF.",
+  "resume_texte_seul": {
+    "recall_at_5": 0.825,
+    "mrr_at_5": 0.6241666666666668,
+    "ndcg_at_5": 0.6526892148994722
+  },
+  "resume_texte_et_images": {
+    "recall_at_5": 0.825,
+    "mrr_at_5": 0.6241666666666668,
+    "ndcg_at_5": 0.6526892148994722
+  },
+  "delta_multimodal_moins_texte": {
+    "recall_at_5": 0.0,
+    "mrr_at_5": 0.0,
+    "ndcg_at_5": 0.0
+  },
+  "resultats_par_question": [
+    {
+      "id": "Q01",
+      "question": "Que signifie le voyant jaune de réserve de carburant et que faut-il faire ?",
+      "pages_pertinentes": [
+        23
+      ],
+      "texte_seul": [
+        {
+          "page": 23,
+          "type": "texte"
+        },
+        {
+          "page": 245,
+          "type": "texte"
+        },
+        {
+          "page": 187,
+          "type": "texte"
+        },
+        {
+          "page": 138,
+          "type": "texte"
+        },
+        {
+          "page": 70,
+          "type": "texte"
+        }
+      ],
+      "texte_et_images": [
+        {
+          "page": 23,
+          "type": "texte"
+        },
+        {
+          "page": 245,
+          "type": "texte"
+        },
+        {
+          "page": 187,
+          "type": "texte"
+        },
+        {
+          "page": 138,
+          "type": "texte"
+        },
+        {
+          "page": 70,
+          "type": "texte"
+        }
+      ],
+      "metriques_texte_seul": {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "ndcg_at_5": 1.0
+      },
+      "metriques_texte_et_images": {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "ndcg_at_5": 1.0
+      }
+    },
+    {
+      "id": "Q02",
+      "question": "Que signale le témoin jaune d'eau dans le gazole ?",
+      "pages_pertinentes": [
+        23
+      ],
+      "texte_seul": [
+        {
+          "page": 23,
+          "type": "texte"
+        },
+        {
+          "page": 206,
+          "type": "texte"
+        },
+        {
+          "page": 188,
+          "type": "texte"
+        },
+        {
+          "page": 187,
+          "type": "texte"
+        },
+        {
+          "page": 97,
+          "type": "texte"
+        }
+      ],
+      "texte_et_images": [
+        {
+          "page": 23,
+          "type": "texte"
+        },
+        {
+          "page": 206,
+          "type": "texte"
+        },
+        {
+          "page": 188,
+          "type": "texte"
+        },
+        {
+          "page": 187,
+          "type": "texte"
+        },
+        {
+          "page": 97,
+          "type": "texte"
+        }
+      ],
+      "metriques_texte_seul": {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "ndcg_at_5": 1.0
+      },
+      "metriques_texte_et_images": {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "ndcg_at_5": 1.0
+      }
+    },
+    {
+      "id": "Q03",
+      "question": "Que faire si le bouchon du réservoir est ouvert ?",
+      "pages_pertinentes": [
+        23
+      ],
+      "texte_seul": [
+        {
+          "page": 185,
+          "type": "texte"
+        },
+        {
+          "page": 23,
+          "type": "texte"
+        },
+        {
+          "page": 240,
+          "type": "texte"
+        },
+        {
+          "page": 243,
+          "type": "texte"
+        },
+        {
+          "page": 272,
+          "type": "texte"
+        }
+      ],
+      "texte_et_images": [
+        {
+          "page": 185,
+          "type": "texte"
+        },
+        {
+          "page": 23,
+          "type": "texte"
+        },
+        {
+          "page": 240,
+          "type": "texte"
+        },
+        {
+          "page": 243,
+          "type": "texte"
+        },
+        {
+          "page": 272,
+          "type": "texte"
+        }
+      ],
+      "metriques_texte_seul": {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.5,
+        "ndcg_at_5": 0.6309297535714575
+      },
+      "metriques_texte_et_images": {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.5,
+        "ndcg_at_5": 0.6309297535714575
+      }
+    },
+    {
+      "id": "Q04",
+      "question": "Comment reconnaître la zone froide sur l'indicateur de température du liquide de refroidissement ?",
+      "pages_pertinentes": [
+        24
+      ],
+      "texte_seul": [
+        {
+          "page": 157,
+          "type": "texte"
+        },
+        {
+          "page": 31,
+          "type": "texte"
+        },
+        {
+          "page": 25,
+          "type": "texte"
+        },
+        {
+          "page": 10,
+          "type": "texte"
+        },
+        {
+          "page": 24,
+          "type": "texte"
+        }
+      ],
+      "texte_et_images": [
+        {
+          "page": 157,
+          "type": "texte"
+        },
+        {
+          "page": 31,
+          "type": "texte"
+        },
+        {
+          "page": 25,
+          "type": "texte"
+        },
+        {
+          "page": 10,
+          "type": "texte"
+        },
+        {
+          "page": 24,
+          "type": "texte"
+        }
+      ],
+      "metriques_texte_seul": {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.2,
+        "ndcg_at_5": 0.38685280723454163
+      },
+      "metriques_texte_et_images": {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.2,
+        "ndcg_at_5": 0.38685280723454163
+      }
+    },
+    {
+      "id": "Q05",
+      "question": "Que signifie la zone normale sur la jauge de température du moteur ?",
+      "pages_pertinentes": [
+        24
+      ],
+      "texte_seul": [
+        {
+          "page": 11,
+          "type": "texte"
+        },
+        {
+          "page": 277,
+          "type": "texte"
+        },
+        {
+          "page": 299,
+          "type": "texte"
+        },
+        {
+          "page": 281,
+          "type": "texte"
+        },
+        {
+          "page": 270,
+          "type": "texte"
+        }
+      ],
+      "texte_et_images": [
+        {
+          "page": 11,
+          "type": "texte"
+        },
+        {
+          "page": 277,
+          "type": "texte"
+        },
+        {
+          "page": 299,
+          "type": "texte"
+        },
+        {
+          "page": 281,
+          "type": "texte"
+        },
+        {
+          "page": 270,
+          "type": "texte"
+        }
+      ],
+      "metriques_texte_seul": {
+        "recall_at_5": 0.0,
+        "mrr_at_5": 0.0,
+        "ndcg_at_5": 0.0
+      },
+      "metriques_texte_et_images": {
+        "recall_at_5": 0.0,
+        "mrr_at_5": 0.0,
+        "ndcg_at_5": 0.0
+      }
+    },
+    {
+      "id": "Q06",
+      "question": "Que faire si l'indicateur de température du liquide de refroidissement atteint la zone d'alerte ?",
+      "pages_pertinentes": [
+        24,
+        25
+      ],
+      "texte_seul": [
+        {
+          "page": 25,
+          "type": "texte"
+        },
+        {
+          "page": 31,
+          "type": "texte"
+        },
+        {
+          "page": 157,
+          "type": "texte"
+        },
+        {
+          "page": 10,
+          "type": "texte"
+        },
+        {
+          "page": 24,
+          "type": "texte"
+        }
+      ],
+      "texte_et_images": [
+        {
+          "page": 25,
+          "type": "texte"
+        },
+        {
+          "page": 31,
+          "type": "texte"
+        },
+        {
+          "page": 157,
+          "type": "texte"
+        },
+        {
+          "page": 10,
+          "type": "texte"
+        },
+        {
+          "page": 24,
+          "type": "texte"
+        }
+      ],
+      "metriques_texte_seul": {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "ndcg_at_5": 0.8503449055347546
+      },
+      "metriques_texte_et_images": {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "ndcg_at_5": 0.8503449055347546
+      }
+    },
+    {
+      "id": "Q07",
+      "question": "Que signifie le témoin rouge du liquide de refroidissement ?",
+      "pages_pertinentes": [
+        25
+      ],
+      "texte_seul": [
+        {
+          "page": 279,
+          "type": "texte"
+        },
+        {
+          "page": 31,
+          "type": "texte"
+        },
+        {
+          "page": 157,
+          "type": "texte"
+        },
+        {
+          "page": 25,
+          "type": "texte"
+        },
+        {
+          "page": 282,
+          "type": "texte"
+        }
+      ],
+      "texte_et_images": [
+        {
+          "page": 279,
+          "type": "texte"
+        },
+        {
+          "page": 31,
+          "type": "texte"
+        },
+        {
+          "page": 157,
+          "type": "texte"
+        },
+        {
+          "page": 25,
+          "type": "texte"
+        },
+        {
+          "page": 282,
+          "type": "texte"
+        }
+      ],
+      "metriques_texte_seul": {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.25,
+        "ndcg_at_5": 0.43067655807339306
+      },
+      "metriques_texte_et_images": {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.25,
+        "ndcg_at_5": 0.43067655807339306
+      }
+    },
+    {
+      "id": "Q08",
+      "question": "Quelles consignes suivre si le niveau de liquide de refroidissement est incorrect ?",
+      "pages_pertinentes": [
+        25
+      ],
+      "texte_seul": [
+        {
+          "page": 25,
+          "type": "texte"
+        },
+        {
+          "page": 279,
+          "type": "texte"
+        },
+        {
+          "page": 10,
+          "type": "texte"
+        },
+        {
+          "page": 227,
+          "type": "texte"
+        },
+        {
+          "page": 157,
+          "type": "texte"
+        }
+      ],
+      "texte_et_images": [
+        {
+          "page": 25,
+          "type": "texte"
+        },
+        {
+          "page": 279,
+          "type": "texte"
+        },
+        {
+          "page": 10,
+          "type": "texte"
+        },
+        {
+          "page": 227,
+          "type": "texte"
+        },
+        {
+          "page": 157,
+          "type": "texte"
+        }
+      ],
+      "metriques_texte_seul": {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "ndcg_at_5": 1.0
+      },
+      "metriques_texte_et_images": {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "ndcg_at_5": 1.0
+      }
+    },
+    {
+      "id": "Q09",
+      "question": "Que signifie un freinage inhabituel et quelle action recommande le manuel ?",
+      "pages_pertinentes": [
+        132
+      ],
+      "texte_seul": [
+        {
+          "page": 292,
+          "type": "texte"
+        },
+        {
+          "page": 132,
+          "type": "texte"
+        },
+        {
+          "page": 71,
+          "type": "texte"
+        },
+        {
+          "page": 263,
+          "type": "texte"
+        },
+        {
+          "page": 203,
+          "type": "texte"
+        }
+      ],
+      "texte_et_images": [
+        {
+          "page": 292,
+          "type": "texte"
+        },
+        {
+          "page": 132,
+          "type": "texte"
+        },
+        {
+          "page": 71,
+          "type": "texte"
+        },
+        {
+          "page": 263,
+          "type": "texte"
+        },
+        {
+          "page": 203,
+          "type": "texte"
+        }
+      ],
+      "metriques_texte_seul": {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.5,
+        "ndcg_at_5": 0.6309297535714575
+      },
+      "metriques_texte_et_images": {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.5,
+        "ndcg_at_5": 0.6309297535714575
+      }
+    },
+    {
+      "id": "Q10",
+      "question": "Que signifie le témoin jaune d'usure des plaquettes de frein ?",
+      "pages_pertinentes": [
+        132
+      ],
+      "texte_seul": [
+        {
+          "page": 132,
+          "type": "texte"
+        },
+        {
+          "page": 153,
+          "type": "texte"
+        },
+        {
+          "page": 205,
+          "type": "texte"
+        },
+        {
+          "page": 97,
+          "type": "texte"
+        },
+        {
+          "page": 206,
+          "type": "texte"
+        }
+      ],
+      "texte_et_images": [
+        {
+          "page": 132,
+          "type": "texte"
+        },
+        {
+          "page": 153,
+          "type": "texte"
+        },
+        {
+          "page": 205,
+          "type": "texte"
+        },
+        {
+          "page": 97,
+          "type": "texte"
+        },
+        {
+          "page": 206,
+          "type": "texte"
+        }
+      ],
+      "metriques_texte_seul": {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "ndcg_at_5": 1.0
+      },
+      "metriques_texte_et_images": {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "ndcg_at_5": 1.0
+      }
+    },
+    {
+      "id": "Q11",
+      "question": "Que signifie le voyant EPC jaune sur le T-Roc ?",
+      "pages_pertinentes": [
+        137
+      ],
+      "texte_seul": [
+        {
+          "page": 191,
+          "type": "texte"
+        },
+        {
+          "page": 187,
+          "type": "texte"
+        },
+        {
+          "page": 188,
+          "type": "texte"
+        },
+        {
+          "page": 205,
+          "type": "texte"
+        },
+        {
+          "page": 70,
+          "type": "texte"
+        }
+      ],
+      "texte_et_images": [
+        {
+          "page": 191,
+          "type": "texte"
+        },
+        {
+          "page": 187,
+          "type": "texte"
+        },
+        {
+          "page": 188,
+          "type": "texte"
+        },
+        {
+          "page": 205,
+          "type": "texte"
+        },
+        {
+          "page": 70,
+          "type": "texte"
+        }
+      ],
+      "metriques_texte_seul": {
+        "recall_at_5": 0.0,
+        "mrr_at_5": 0.0,
+        "ndcg_at_5": 0.0
+      },
+      "metriques_texte_et_images": {
+        "recall_at_5": 0.0,
+        "mrr_at_5": 0.0,
+        "ndcg_at_5": 0.0
+      }
+    },
+    {
+      "id": "Q12",
+      "question": "Pourquoi le régime moteur peut-il être limité ?",
+      "pages_pertinentes": [
+        137
+      ],
+      "texte_seul": [
+        {
+          "page": 125,
+          "type": "texte"
+        },
+        {
+          "page": 281,
+          "type": "texte"
+        },
+        {
+          "page": 275,
+          "type": "texte"
+        },
+        {
+          "page": 140,
+          "type": "texte"
+        },
+        {
+          "page": 137,
+          "type": "texte"
+        }
+      ],
+      "texte_et_images": [
+        {
+          "page": 125,
+          "type": "texte"
+        },
+        {
+          "page": 281,
+          "type": "texte"
+        },
+        {
+          "page": 275,
+          "type": "texte"
+        },
+        {
+          "page": 140,
+          "type": "texte"
+        },
+        {
+          "page": 137,
+          "type": "texte"
+        }
+      ],
+      "metriques_texte_seul": {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.2,
+        "ndcg_at_5": 0.38685280723454163
+      },
+      "metriques_texte_et_images": {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.2,
+        "ndcg_at_5": 0.38685280723454163
+      }
+    },
+    {
+      "id": "Q13",
+      "question": "Que signifie le témoin de préchauffage diesel lorsqu'il clignote en jaune ?",
+      "pages_pertinentes": [
+        138
+      ],
+      "texte_seul": [
+        {
+          "page": 138,
+          "type": "texte"
+        },
+        {
+          "page": 133,
+          "type": "texte"
+        },
+        {
+          "page": 187,
+          "type": "texte"
+        },
+        {
+          "page": 205,
+          "type": "texte"
+        },
+        {
+          "page": 188,
+          "type": "texte"
+        }
+      ],
+      "texte_et_images": [
+        {
+          "page": 138,
+          "type": "texte"
+        },
+        {
+          "page": 133,
+          "type": "texte"
+        },
+        {
+          "page": 187,
+          "type": "texte"
+        },
+        {
+          "page": 205,
+          "type": "texte"
+        },
+        {
+          "page": 188,
+          "type": "texte"
+        }
+      ],
+      "metriques_texte_seul": {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "ndcg_at_5": 1.0
+      },
+      "metriques_texte_et_images": {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "ndcg_at_5": 1.0
+      }
+    },
+    {
+      "id": "Q14",
+      "question": "Combien de temps le témoin de préchauffage diesel s'allume-t-il normalement ?",
+      "pages_pertinentes": [
+        138
+      ],
+      "texte_seul": [
+        {
+          "page": 134,
+          "type": "texte"
+        },
+        {
+          "page": 206,
+          "type": "texte"
+        },
+        {
+          "page": 138,
+          "type": "texte"
+        },
+        {
+          "page": 133,
+          "type": "texte"
+        },
+        {
+          "page": 9,
+          "type": "texte"
+        }
+      ],
+      "texte_et_images": [
+        {
+          "page": 134,
+          "type": "texte"
+        },
+        {
+          "page": 206,
+          "type": "texte"
+        },
+        {
+          "page": 138,
+          "type": "texte"
+        },
+        {
+          "page": 133,
+          "type": "texte"
+        },
+        {
+          "page": 9,
+          "type": "texte"
+        }
+      ],
+      "metriques_texte_seul": {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.3333333333333333,
+        "ndcg_at_5": 0.5
+      },
+      "metriques_texte_et_images": {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.3333333333333333,
+        "ndcg_at_5": 0.5
+      }
+    },
+    {
+      "id": "Q15",
+      "question": "Que recommande le manuel en cas de dysfonctionnement de la gestion moteur ?",
+      "pages_pertinentes": [
+        137,
+        138
+      ],
+      "texte_seul": [
+        {
+          "page": 8,
+          "type": "texte"
+        },
+        {
+          "page": 137,
+          "type": "texte"
+        },
+        {
+          "page": 140,
+          "type": "texte"
+        },
+        {
+          "page": 245,
+          "type": "texte"
+        },
+        {
+          "page": 110,
+          "type": "texte"
+        }
+      ],
+      "texte_et_images": [
+        {
+          "page": 8,
+          "type": "texte"
+        },
+        {
+          "page": 137,
+          "type": "texte"
+        },
+        {
+          "page": 140,
+          "type": "texte"
+        },
+        {
+          "page": 245,
+          "type": "texte"
+        },
+        {
+          "page": 110,
+          "type": "texte"
+        }
+      ],
+      "metriques_texte_seul": {
+        "recall_at_5": 0.5,
+        "mrr_at_5": 0.5,
+        "ndcg_at_5": 0.38685280723454163
+      },
+      "metriques_texte_et_images": {
+        "recall_at_5": 0.5,
+        "mrr_at_5": 0.5,
+        "ndcg_at_5": 0.38685280723454163
+      }
+    },
+    {
+      "id": "Q16",
+      "question": "Que signifie le symbole jaune du filtre à particules ?",
+      "pages_pertinentes": [
+        245
+      ],
+      "texte_seul": [
+        {
+          "page": 245,
+          "type": "texte"
+        },
+        {
+          "page": 17,
+          "type": "texte"
+        },
+        {
+          "page": 153,
+          "type": "texte"
+        },
+        {
+          "page": 187,
+          "type": "texte"
+        },
+        {
+          "page": 206,
+          "type": "texte"
+        }
+      ],
+      "texte_et_images": [
+        {
+          "page": 245,
+          "type": "texte"
+        },
+        {
+          "page": 17,
+          "type": "texte"
+        },
+        {
+          "page": 153,
+          "type": "texte"
+        },
+        {
+          "page": 187,
+          "type": "texte"
+        },
+        {
+          "page": 206,
+          "type": "texte"
+        }
+      ],
+      "metriques_texte_seul": {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "ndcg_at_5": 1.0
+      },
+      "metriques_texte_et_images": {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "ndcg_at_5": 1.0
+      }
+    },
+    {
+      "id": "Q17",
+      "question": "Comment favoriser la régénération du filtre à particules ?",
+      "pages_pertinentes": [
+        244,
+        245
+      ],
+      "texte_seul": [
+        {
+          "page": 245,
+          "type": "texte"
+        },
+        {
+          "page": 125,
+          "type": "texte"
+        },
+        {
+          "page": 8,
+          "type": "texte"
+        },
+        {
+          "page": 118,
+          "type": "texte"
+        },
+        {
+          "page": 244,
+          "type": "texte"
+        }
+      ],
+      "texte_et_images": [
+        {
+          "page": 245,
+          "type": "texte"
+        },
+        {
+          "page": 125,
+          "type": "texte"
+        },
+        {
+          "page": 8,
+          "type": "texte"
+        },
+        {
+          "page": 118,
+          "type": "texte"
+        },
+        {
+          "page": 244,
+          "type": "texte"
+        }
+      ],
+      "metriques_texte_seul": {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "ndcg_at_5": 0.8503449055347546
+      },
+      "metriques_texte_et_images": {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "ndcg_at_5": 0.8503449055347546
+      }
+    },
+    {
+      "id": "Q18",
+      "question": "Que signifie le symbole jaune de dysfonctionnement du système d'échappement ?",
+      "pages_pertinentes": [
+        245
+      ],
+      "texte_seul": [
+        {
+          "page": 245,
+          "type": "texte"
+        },
+        {
+          "page": 137,
+          "type": "texte"
+        },
+        {
+          "page": 153,
+          "type": "texte"
+        },
+        {
+          "page": 157,
+          "type": "texte"
+        },
+        {
+          "page": 203,
+          "type": "texte"
+        }
+      ],
+      "texte_et_images": [
+        {
+          "page": 245,
+          "type": "texte"
+        },
+        {
+          "page": 137,
+          "type": "texte"
+        },
+        {
+          "page": 153,
+          "type": "texte"
+        },
+        {
+          "page": 157,
+          "type": "texte"
+        },
+        {
+          "page": 203,
+          "type": "texte"
+        }
+      ],
+      "metriques_texte_seul": {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "ndcg_at_5": 1.0
+      },
+      "metriques_texte_et_images": {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "ndcg_at_5": 1.0
+      }
+    },
+    {
+      "id": "Q19",
+      "question": "Que faire si le témoin du filtre à particules reste allumé après environ 30 minutes ?",
+      "pages_pertinentes": [
+        245
+      ],
+      "texte_seul": [
+        {
+          "page": 245,
+          "type": "texte"
+        },
+        {
+          "page": 244,
+          "type": "texte"
+        },
+        {
+          "page": 241,
+          "type": "texte"
+        },
+        {
+          "page": 8,
+          "type": "texte"
+        },
+        {
+          "page": 140,
+          "type": "texte"
+        }
+      ],
+      "texte_et_images": [
+        {
+          "page": 245,
+          "type": "texte"
+        },
+        {
+          "page": 244,
+          "type": "texte"
+        },
+        {
+          "page": 241,
+          "type": "texte"
+        },
+        {
+          "page": 8,
+          "type": "texte"
+        },
+        {
+          "page": 140,
+          "type": "texte"
+        }
+      ],
+      "metriques_texte_seul": {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "ndcg_at_5": 1.0
+      },
+      "metriques_texte_et_images": {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "ndcg_at_5": 1.0
+      }
+    },
+    {
+      "id": "Q20",
+      "question": "Quel problème le système d'échappement peut-il présenter en cas de ratés de combustion ?",
+      "pages_pertinentes": [
+        245
+      ],
+      "texte_seul": [
+        {
+          "page": 244,
+          "type": "texte"
+        },
+        {
+          "page": 120,
+          "type": "texte"
+        },
+        {
+          "page": 24,
+          "type": "texte"
+        },
+        {
+          "page": 316,
+          "type": "texte"
+        },
+        {
+          "page": 8,
+          "type": "texte"
+        }
+      ],
+      "texte_et_images": [
+        {
+          "page": 244,
+          "type": "texte"
+        },
+        {
+          "page": 120,
+          "type": "texte"
+        },
+        {
+          "page": 24,
+          "type": "texte"
+        },
+        {
+          "page": 316,
+          "type": "texte"
+        },
+        {
+          "page": 8,
+          "type": "texte"
+        }
+      ],
+      "metriques_texte_seul": {
+        "recall_at_5": 0.0,
+        "mrr_at_5": 0.0,
+        "ndcg_at_5": 0.0
+      },
+      "metriques_texte_et_images": {
+        "recall_at_5": 0.0,
+        "mrr_at_5": 0.0,
+        "ndcg_at_5": 0.0
+      }
+    }
+  ]
+}

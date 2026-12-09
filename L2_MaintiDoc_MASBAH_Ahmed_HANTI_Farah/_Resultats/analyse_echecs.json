@@ -1,0 +1,38 @@
+[
+  {
+    "question_id": "Q05",
+    "question": "Que signifie la zone normale sur la jauge de température du moteur ?",
+    "utilisateur": "ahmed",
+    "type": "texte",
+    "attendus": "TROC.pdf:24",
+    "retrouves_top5": "TROC.pdf:11;TROC.pdf:277;TROC.pdf:299;TROC.pdf:281;TROC.pdf:270",
+    "recall_at_5": 0.0,
+    "mrr_at_10": 0.0,
+    "cause_probable": "Passage pertinent non retrouvé dans le top-5 - vocabulaire spécifique 'zone normale' vs 'jauge température' mal aligné",
+    "piste_amelioration": "Essayer reranker, augmenter candidats (k*8), ou vérifier le chunking (peut-être passage coupé au milieu)"
+  },
+  {
+    "question_id": "Q04",
+    "question": "Comment reconnaître la zone froide sur l'indicateur de température du liquide de refroidissement ?",
+    "utilisateur": "ahmed",
+    "type": "texte",
+    "attendus": "TROC.pdf:24",
+    "retrouves_top5": "TROC.pdf:157;TROC.pdf:31;TROC.pdf:25;TROC.pdf:10;TROC.pdf:24",
+    "recall_at_5": 0.2,
+    "mrr_at_10": 0.2,
+    "cause_probable": "Page pertinente (24) présente mais en position 5 - limite du top-5, termes 'zone froide' peu discriminants",
+    "piste_amelioration": "Augmenter k final à 10, ou ajouter reranker pour remonter page 24. Vérifier synonymes 'froid'/'bas' dans BM25"
+  },
+  {
+    "question_id": "Q11",
+    "question": "Que signifie le voyant EPC jaune sur le T-Roc ?",
+    "utilisateur": "ahmed",
+    "type": "texte",
+    "attendus": "TROC.pdf:137",
+    "retrouves_top5": "TROC.pdf:191;TROC.pdf:187;TROC.pdf:188;TROC.pdf:205;TROC.pdf:70",
+    "recall_at_5": 0.0,
+    "mrr_at_10": 0.0,
+    "cause_probable": "Acronyme 'EPC' non présent ou mal indexé dans les chunks - BM25 ne le retrouve pas, embeddings pas assez spécifiques",
+    "piste_amelioration": "Vérifier extraction OCR/texte page 137 pour présence 'EPC'. Ajouter expansion acronymes dans BM25. Contextualisation chunks (reportée L3)"
+  }
+]
