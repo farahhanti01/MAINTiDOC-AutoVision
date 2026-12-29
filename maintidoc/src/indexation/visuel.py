@@ -168,19 +168,34 @@ class VisualIndexer:
         Returns:
             Nombre d'images indexées
         """
-        print(f"   🖼️  Indexation visuelle: {meta.fichier}")
+        doc_start = time.perf_counter()
+        print(f"   [{time.strftime('%H:%M:%S')}] 🖼️  Indexation visuelle: {meta.fichier} ({meta.document_id})", flush=True)
 
         # Extraire images
         doc_images_dir = images_dir / meta.document_id
-        extracted = extract_images_to_files(pdf_path, doc_images_dir, meta.document_id)
+        t_extract = time.perf_counter()
+        extracted = extract_images_to_files(pdf_path, doc_images_dir, meta.document_id, verbose=True)
+        print(
+            f"      [{time.strftime('%H:%M:%S')}] ✅ Extraction terminée en {time.perf_counter() - t_extract:.1f}s "
+            f"({len(extracted)} images)",
+            flush=True,
+        )
 
         if not extracted:
-            print(f"      ⚠️  Aucune image trouvée")
+            print(f"      ⚠️  Aucune image trouvée", flush=True)
             return 0
 
         # Encoder et indexer par batchs
         indexed = 0
-        for i in range(0, len(extracted), self.batch_size):
+        total_batches = (len(extracted) + self.batch_size - 1) // self.batch_size
+        t_encode = time.perf_counter()
+        print(
+            f"      [{time.strftime('%H:%M:%S')}] 🧠 Encodage + upsert de {len(extracted)} images "
+            f"en {total_batches} batchs (taille={self.batch_size}, device={self.device})...",
+            flush=True,
+        )
+        for batch_idx, i in enumerate(range(0, len(extracted), self.batch_size), 1):
+            t_batch = time.perf_counter()
             batch = extracted[i:i + self.batch_size]
             image_paths = [doc_images_dir / f"{img.image_id}.{img.format}" for img in batch]
 
@@ -216,8 +231,22 @@ class VisualIndexer:
                 wait=True,
             )
             indexed += len(points)
+            if batch_idx == 1 or batch_idx % 10 == 0 or batch_idx == total_batches:
+                elapsed = time.perf_counter() - t_encode
+                rate = indexed / max(elapsed, 0.001)
+                eta = (len(extracted) - indexed) / max(rate, 0.001)
+                print(
+                    f"      [{time.strftime('%H:%M:%S')}]   Batch {batch_idx}/{total_batches} "
+                    f"({indexed}/{len(extracted)} images, {time.perf_counter() - t_batch:.1f}s, "
+                    f"{rate:.1f} img/s, ETA ~{eta:.0f}s)",
+                    flush=True,
+                )
 
-        print(f"      ✅ {indexed} images indexées")
+        print(
+            f"      [{time.strftime('%H:%M:%S')}] ✅ {indexed} images indexées "
+            f"(total doc {time.perf_counter() - doc_start:.1f}s)",
+            flush=True,
+        )
         return indexed
 
     def index_corpus(
@@ -246,18 +275,20 @@ class VisualIndexer:
         total_images = 0
         docs_done = 0
 
-        for doc_id, meta in inventaire.items():
+        total_docs = len(inventaire)
+        for doc_idx, (doc_id, meta) in enumerate(inventaire.items(), 1):
             pdf_path = corpus_dir / meta.fichier
             if not pdf_path.exists():
-                print(f"   ⏭️  {meta.fichier} - FICHIER MANQUANT")
+                print(f"   [{doc_idx}/{total_docs}] ⏭️  {meta.fichier} - FICHIER MANQUANT", flush=True)
                 continue
 
+            print(f"\n[{doc_idx}/{total_docs}] Document: {doc_id}", flush=True)
             try:
                 nb = self.index_document(pdf_path, meta, images_dir)
                 total_images += nb
                 docs_done += 1
             except Exception as e:
-                print(f"      ❌ ERREUR: {e}")
+                print(f"      ❌ ERREUR: {e}", flush=True)
 
         duration = time.perf_counter() - start_time
 

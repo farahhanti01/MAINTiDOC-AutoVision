@@ -1,6 +1,7 @@
 """Extraction de contenu depuis PDF avec PyMuPDF."""
 
 import fitz  # pymupdf
+import time
 from pathlib import Path
 from typing import Iterator, Optional
 from dataclasses import dataclass
@@ -30,7 +31,12 @@ class ExtractedImage:
     bbox: tuple[float, float, float, float]  # x0, y0, x1, y1
 
 
-def extract_pdf_content(pdf_path: Path, ocr_mode: str = "auto", ocr_lang: str = "fra+eng") -> Iterator[PageContent]:
+def extract_pdf_content(
+    pdf_path: Path,
+    ocr_mode: str = "auto",
+    ocr_lang: str = "fra+eng",
+    verbose: bool = False,
+) -> Iterator[PageContent]:
     """
     Extrait le contenu d'un PDF page par page.
 
@@ -38,14 +44,24 @@ def extract_pdf_content(pdf_path: Path, ocr_mode: str = "auto", ocr_lang: str = 
         pdf_path: Chemin vers le fichier PDF
         ocr_mode: "off", "auto" (si peu de texte), "always"
         ocr_lang: Langues Tesseract (ex: "fra+eng")
+        verbose: Affiche la progression (pages, OCR, tableaux lents)
 
     Yields:
         PageContent pour chaque page
     """
     doc = fitz.open(pdf_path)
+    total_pages = len(doc)
+    start_extract = time.perf_counter()
+
+    if verbose:
+        print(
+            f"      [{time.strftime('%H:%M:%S')}] Extraction PDF: {total_pages} pages (OCR={ocr_mode})",
+            flush=True,
+        )
 
     try:
         for page_num, page in enumerate(doc, 1):
+            t_page = time.perf_counter()
             # Extraction texte standard
             text = page.get_text("text", sort=True)
 
@@ -57,24 +73,42 @@ def extract_pdf_content(pdf_path: Path, ocr_mode: str = "auto", ocr_lang: str = 
                 use_ocr = True
 
             if use_ocr:
+                if verbose:
+                    print(
+                        f"      [{time.strftime('%H:%M:%S')}]   ⏳ OCR page {page_num}/{total_pages} ({ocr_lang})...",
+                        flush=True,
+                    )
+                t_ocr = time.perf_counter()
                 try:
                     textpage = page.get_textpage_ocr(language=ocr_lang, dpi=300, full=(ocr_mode == "always"))
                     text = page.get_text("text", textpage=textpage, sort=True)
                     ocr_used = True
+                    if verbose:
+                        print(
+                            f"      [{time.strftime('%H:%M:%S')}]   ✅ OCR page {page_num}/{total_pages} fini en {time.perf_counter() - t_ocr:.1f}s ({len(text.strip())} car.)",
+                            flush=True,
+                        )
                 except Exception as e:
-                    print(f"⚠️ OCR échoué page {page_num}: {e}")
+                    print(f"⚠️ OCR échoué page {page_num}: {e}", flush=True)
                     ocr_used = False
             else:
                 ocr_used = False
 
             # Extraction tableaux
             tables = []
+            t_tab = time.perf_counter()
             try:
                 tabs = page.find_tables()
                 for table in tabs:
                     tables.append(table.extract())
             except Exception:
                 pass
+            tab_dt = time.perf_counter() - t_tab
+            if verbose and tab_dt > 2.0:
+                print(
+                    f"      [{time.strftime('%H:%M:%S')}]   ⚠️ Tableaux page {page_num}/{total_pages} lent: {tab_dt:.1f}s ({len(tables)} tableau(x))",
+                    flush=True,
+                )
 
             # Extraction images
             images = []
@@ -92,6 +126,13 @@ def extract_pdf_content(pdf_path: Path, ocr_mode: str = "auto", ocr_lang: str = 
                 except Exception:
                     pass
 
+            if verbose and (page_num == 1 or page_num % 25 == 0 or page_num == total_pages):
+                elapsed = time.perf_counter() - start_extract
+                print(
+                    f"      [{time.strftime('%H:%M:%S')}]   Page {page_num}/{total_pages} ({elapsed:.1f}s écoulées, dernière={time.perf_counter() - t_page:.1f}s)",
+                    flush=True,
+                )
+
             yield PageContent(
                 page_number=page_num,
                 text=text,
@@ -103,7 +144,12 @@ def extract_pdf_content(pdf_path: Path, ocr_mode: str = "auto", ocr_lang: str = 
         doc.close()
 
 
-def extract_images_to_files(pdf_path: Path, output_dir: Path, document_id: str) -> list[ExtractedImage]:
+def extract_images_to_files(
+    pdf_path: Path,
+    output_dir: Path,
+    document_id: str,
+    verbose: bool = False,
+) -> list[ExtractedImage]:
     """
     Extrait toutes les images d'un PDF et les sauvegarde sur disque.
 
@@ -112,7 +158,15 @@ def extract_images_to_files(pdf_path: Path, output_dir: Path, document_id: str) 
     """
     output_dir.mkdir(parents=True, exist_ok=True)
     doc = fitz.open(pdf_path)
+    total_pages = len(doc)
+    start_extract = time.perf_counter()
     extracted = []
+
+    if verbose:
+        print(
+            f"      [{time.strftime('%H:%M:%S')}] Extraction images PDF: {total_pages} pages",
+            flush=True,
+        )
 
     try:
         for page_num, page in enumerate(doc, 1):
@@ -148,7 +202,14 @@ def extract_images_to_files(pdf_path: Path, output_dir: Path, document_id: str) 
                         bbox=bbox_tuple
                     ))
                 except Exception as e:
-                    print(f"⚠️ Erreur extraction image p{page_num} xref{xref}: {e}")
+                    print(f"⚠️ Erreur extraction image p{page_num} xref{xref}: {e}", flush=True)
+
+            if verbose and (page_num == 1 or page_num % 25 == 0 or page_num == total_pages):
+                elapsed = time.perf_counter() - start_extract
+                print(
+                    f"      [{time.strftime('%H:%M:%S')}]   Page {page_num}/{total_pages} ({len(extracted)} images, {elapsed:.1f}s)",
+                    flush=True,
+                )
     finally:
         doc.close()
 

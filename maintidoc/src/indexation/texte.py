@@ -136,14 +136,19 @@ class TextIndexer:
         Returns:
             (nb_chunks_texte, nb_chunks_tableaux)
         """
-        print(f"   📄 Indexation: {meta.fichier}")
+        doc_start = time.perf_counter()
+        print(f"   [{time.strftime('%H:%M:%S')}] 📄 Indexation: {meta.fichier} ({meta.document_id})", flush=True)
 
         all_chunks = []
         all_payloads = []
+        ocr_pages = 0
 
         # Extraction page par page
-        for page_content in extract_pdf_content(pdf_path, ocr_mode, ocr_lang):
+        t_extract = time.perf_counter()
+        for page_content in extract_pdf_content(pdf_path, ocr_mode, ocr_lang, verbose=True):
             page_num = page_content.page_number
+            if page_content.ocr_used:
+                ocr_pages += 1
 
             # Chunks texte
             text_chunks = self.chunker.chunk_page_text(
@@ -165,15 +170,30 @@ class TextIndexer:
                     all_chunks.append(chunk)
                     all_payloads.append(self._build_payload(chunk, meta, page_num, "tableau"))
 
+        extract_dt = time.perf_counter() - t_extract
+        print(
+            f"      [{time.strftime('%H:%M:%S')}] ✅ Extraction terminée en {extract_dt:.1f}s "
+            f"({len(all_chunks)} chunks, {ocr_pages} page(s) OCR)",
+            flush=True,
+        )
+
         if not all_chunks:
-            print(f"      ⚠️  Aucun chunk extrait")
+            print(f"      ⚠️  Aucun chunk extrait", flush=True)
             return 0, 0
 
         # Encodage par batchs
         texts = [c.text for c in all_chunks]
         embeddings = []
+        total_batches = (len(texts) + self.batch_size - 1) // self.batch_size
+        t_encode = time.perf_counter()
+        print(
+            f"      [{time.strftime('%H:%M:%S')}] 🧠 Encodage de {len(texts)} chunks "
+            f"en {total_batches} batchs (taille={self.batch_size}, device={self.device})...",
+            flush=True,
+        )
 
-        for i in range(0, len(texts), self.batch_size):
+        for batch_idx, i in enumerate(range(0, len(texts), self.batch_size), 1):
+            t_batch = time.perf_counter()
             batch_texts = texts[i:i + self.batch_size]
             batch_embeddings = self.model.encode(
                 batch_texts,
@@ -183,6 +203,16 @@ class TextIndexer:
                 normalize_embeddings=True,
             )
             embeddings.extend(batch_embeddings)
+            elapsed = time.perf_counter() - t_encode
+            done = len(embeddings)
+            rate = done / max(elapsed, 0.001)
+            eta = (len(texts) - done) / max(rate, 0.001)
+            print(
+                f"      [{time.strftime('%H:%M:%S')}]   Batch encodage {batch_idx}/{total_batches} "
+                f"({done}/{len(texts)} chunks, {time.perf_counter() - t_batch:.1f}s, "
+                f"{rate:.1f} chunks/s, ETA ~{eta:.0f}s)",
+                flush=True,
+            )
 
         # Préparer points Qdrant
         points = []
@@ -195,17 +225,34 @@ class TextIndexer:
             ))
 
         # Insertion par batchs
-        for i in range(0, len(points), 100):
-            batch = points[i:i + 100]
+        upsert_size = 100
+        total_upserts = (len(points) + upsert_size - 1) // upsert_size
+        t_upsert = time.perf_counter()
+        print(
+            f"      [{time.strftime('%H:%M:%S')}] 📤 Envoi vers Qdrant ({len(points)} points en {total_upserts} batchs)...",
+            flush=True,
+        )
+        for u_idx, i in enumerate(range(0, len(points), upsert_size), 1):
+            batch = points[i:i + upsert_size]
             self.qdrant.upsert(
                 collection_name=self.collection_name,
                 points=batch,
                 wait=True,
             )
+            if u_idx == total_upserts or u_idx % 5 == 0:
+                print(
+                    f"      [{time.strftime('%H:%M:%S')}]   Batch Qdrant {u_idx}/{total_upserts} "
+                    f"({min(i + upsert_size, len(points))}/{len(points)} points)",
+                    flush=True,
+                )
 
         nb_texte = sum(1 for p in all_payloads if p["type"] == "texte")
         nb_tableaux = sum(1 for p in all_payloads if p["type"] == "tableau")
-        print(f"      ✅ {nb_texte} chunks texte, {nb_tableaux} tableaux indexés")
+        print(
+            f"      [{time.strftime('%H:%M:%S')}] ✅ {nb_texte} chunks texte, {nb_tableaux} tableaux indexés "
+            f"(upsert {time.perf_counter() - t_upsert:.1f}s, total doc {time.perf_counter() - doc_start:.1f}s)",
+            flush=True,
+        )
 
         return nb_texte, nb_tableaux
 
@@ -237,19 +284,21 @@ class TextIndexer:
         total_tables = 0
         docs_done = 0
 
-        for doc_id, meta in inventaire.items():
+        total_docs = len(inventaire)
+        for doc_idx, (doc_id, meta) in enumerate(inventaire.items(), 1):
             pdf_path = corpus_dir / meta.fichier
             if not pdf_path.exists():
-                print(f"   ⏭️  {meta.fichier} - FICHIER MANQUANT")
+                print(f"   [{doc_idx}/{total_docs}] ⏭️  {meta.fichier} - FICHIER MANQUANT", flush=True)
                 continue
 
+            print(f"\n[{doc_idx}/{total_docs}] Document: {doc_id}", flush=True)
             try:
                 nb_texte, nb_tables = self.index_document(pdf_path, meta, ocr_mode, ocr_lang)
                 total_chunks += nb_texte
                 total_tables += nb_tables
                 docs_done += 1
             except Exception as e:
-                print(f"      ❌ ERREUR: {e}")
+                print(f"      ❌ ERREUR: {e}", flush=True)
 
         duration = time.perf_counter() - start_time
 

@@ -8,6 +8,7 @@ from uuid import uuid5, NAMESPACE_URL
 
 import torch
 import open_clip
+import yaml
 from sentence_transformers import SentenceTransformer
 from qdrant_client import QdrantClient, models
 
@@ -68,8 +69,11 @@ class HybridSearcher:
         # Qdrant
         qdrant_url: str = "http://localhost:6333",
         qdrant_api_key: Optional[str] = None,
+        qdrant_client: Optional[QdrantClient] = None,
         text_collection: str = "maintidoc_text",
         visual_collection: str = "maintidoc_visual",
+        access_config_path: Optional[Path] = None,
+        user_groups: Optional[dict[str, list[str]]] = None,
         # BM25
         bm25_index_path: Optional[Path] = None,
         # Device
@@ -97,12 +101,17 @@ class HybridSearcher:
         self.clip_tokenizer = open_clip.get_tokenizer(visual_model_name)
         self.visual_dim = self.clip_model.visual.output_dim
 
-        # Qdrant
-        self.qdrant = QdrantClient(
-            url=qdrant_url,
-            api_key=qdrant_api_key,
-            https=qdrant_url.startswith("https://"),
-        )
+        # Qdrant : le mode local utilise `path`, pas une URL `file:`.
+        if qdrant_client is not None:
+            self.qdrant = qdrant_client
+        elif qdrant_url.startswith("file:"):
+            self.qdrant = QdrantClient(path=qdrant_url[5:])
+        else:
+            self.qdrant = QdrantClient(
+                url=qdrant_url,
+                api_key=qdrant_api_key,
+                https=qdrant_url.startswith("https://"),
+            )
         self.models = models
         self.text_collection = text_collection
         self.visual_collection = visual_collection
@@ -111,6 +120,20 @@ class HybridSearcher:
         for coll in [text_collection, visual_collection]:
             if not self.qdrant.collection_exists(coll):
                 print(f"   ⚠️  Collection manquante: {coll}")
+
+        # Résoudre les groupes de l'utilisateur avant de construire le filtre ACL.
+        self.user_groups = {
+            str(user).strip().casefold(): [str(group).strip().casefold() for group in groups]
+            for user, groups in (user_groups or {}).items()
+        }
+        config_path = access_config_path or Path(__file__).resolve().parents[2] / "config" / "utilisateurs.yaml"
+        if user_groups is None and config_path.exists():
+            config = yaml.safe_load(config_path.read_text(encoding="utf-8")) or {}
+            self.user_groups = {
+                str(entry["id"]).strip().casefold(): [str(group).strip().casefold() for group in entry.get("groupes", [])]
+                for entry in config.get("utilisateurs", [])
+                if entry.get("actif", True) and entry.get("id")
+            }
 
         # BM25 index (optionnel - charger depuis fichier)
         self.bm25_index = None
@@ -134,14 +157,14 @@ class HybridSearcher:
         if not user_id or not user_id.strip():
             raise ValueError("Identifiant utilisateur requis pour la recherche (fail-closed)")
 
-        user_id = user_id.strip().lower()
+        user_id = user_id.strip().casefold()
+        groupes = self.user_groups.get(user_id, [])
 
-        # Condition: l'utilisateur doit être dans groupes_acces du document
-        # Qdrant: groupes_acces est une liste, on utilise MatchAny
+        # Condition: un groupe de l'utilisateur doit être dans groupes_acces.
         conditions = [
             self.models.FieldCondition(
                 key="groupes_acces",
-                match=self.models.MatchAny(any=[user_id]),
+                match=self.models.MatchAny(any=groupes),
             )
         ]
 
@@ -302,8 +325,9 @@ class HybridSearcher:
 
         # Filtrer pages autorisées
         allowed_pages = set()
+        groupes = set(self.user_groups.get(user_id.strip().casefold(), []))
         for page_key, (_, meta) in self.bm25_pages.items():
-            if meta and user_id.lower() in [g.lower() for g in meta.get("groupes_acces", [])]:
+            if meta and groupes.intersection(g.casefold() for g in meta.get("groupes_acces", [])):
                 allowed_pages.add(page_key)
 
         # Recherche BM25
